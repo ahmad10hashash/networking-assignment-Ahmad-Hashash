@@ -1,0 +1,81 @@
+**Q1.** Define the following terms:
+
+- IP Address: it is an address used to define a specific device in the network so it can communicate with other devices.
+- Subnet Mask: It defines which part of an ip address represents the network and which part represents the host.
+- Default Gateway: It represents the device(router) or the port in the router the current device uses to communicate with other networks
+- CIDR Notation: It is the shorter way to represent the subnet mask using a number.
+- Broadcast Address: It is the address used to send messages to all devices in the network.
+
+-----------------------------------------------------------------------------------
+Q2: Classify the following IP addresses into their class (A, B, C, D, or E) and state whether they are public or private:
+
+10.0.0.1: Class A /Private
+172.16.5.10: Class B / Private
+192.168.1.1: Class C / Private
+8.8.8.8 Class A / Public
+224.0.0.1: Class D / Public
+
+-----------------------------------------------------------------------------------
+Q3: Explain the difference between:
+
+IPv4 vs IPv6:
+
+IPv4: Uses 32-bit addresses, Example: 192.168.1.1, limited.
+IPv6: Uses 128-bit addresses, Example 2001:0db8:85a3::8a2e:0370:7334, almost unlimited
+
+TCP vs UDP:
+
+TCP: Connection-oriented, Reliable (guarantees delivery), Slower but accurate
+UDP: Connectionless, Faster but no guarantee, No error checking/retransmission
+
+Static IP vs Dynamic IP:
+
+Static IP: Manually assigned, Does not change, used for for servers, printers.
+Dynamic IP: Automatically assigned by DHCP.
+
+Section B:
+Ex 1: Basic Subnetting
+Given the network: 192.168.10.0/24
+
+Subnet it into 4 equal subnets and fill in the table:
+
+To create 4 subnets -> 2^2 = 4 then we have to borrow 2 bits
+New CIDR = /26
+New subnet mask = 255.255.255.192
+
+Subnet:		  1 		 | 2               | 3               | 4
+Network Address:  192.168.10.0   | 192.168.10.64   | 192.168.10.128  | 192.168.10.192
+First Usable IP:  192.168.10.1   | 192.168.10.65   | 192.168.10.129  | 192.168.10.193
+Last Usable IP:   192.168.10.62  | 192.168.10.126  | 192.168.10.190  | 192.168.10.254
+Brodcast Address: 192.168.10.63  | 192.168.10.127  | 192.168.10.191  | 192.168.10.255
+Subnet:		  255.255.255.192| 255.255.255.192 | 255.255.255.192 | 255.255.255.192
+CIDR:		  /26            | /26             | /26             | /26
+
+
+Ex 2: 
+
+
+Department        Network        | CIDR | Subnet mask     | Usable range               | Broadcast    | Wasted
+----------------------------------------------------------------------------------------------------------------
+Engineering:      172.16.0.0     | /24  | 255.255.255.0   | 172.16.0.1 – 172.16.0.254  | 172.16.0.255 | 54
+HR:               172.16.1.0     | /26  | 255.255.255.192 | 172.16.1.1 – 172.16.1.62   | 172.16.1.63  | 12
+Sales:            172.16.1.64    | /27  | 255.255.255.224 | 172.16.1.65 – 172.16.1.94  | 172.16.1.95  | 5
+Management:       172.16.1.96    | /28  | 255.255.255.240 | 172.16.1.97 – 172.16.1.110 | 172.16.1.111 | 4
+
+
+Ex 3:
+
+A computer has the following configuration:
+
+```
+IP Address:    192.168.1.150
+Subnet Mask:   255.255.255.192
+Default Gateway: 192.168.1.1
+```
+
+**Answer the following:**
+
+1. What subnet does this computer belong to? 192.168.1.128/26
+2. What is the valid host range for this subnet? 192.168.1.129 - 192.168.1.190
+3. Can this computer communicate with the default gateway? **Why or why not?** No, it cannot communicate with the gateway, because the PC IP is 192.168.1.150 (Subnet: 128–191), and the gateway is: 192.168.1.1 (Subnet: 0–63), they are in different subnets.
+4. What should be changed to fix the connectivity issue? Set gateway to an IP in the same subnet or make the two devices in the same subnet.
